@@ -703,6 +703,12 @@ other tests were starting processes; a child forked during the write still held 
 writing, so exec failed. Write a script that a test runs from a separate process (`cp` from a text
 file) and never rewrite one that already ran.
 
+**A test stopped a front door with `Child::kill` and its original stayed.** The HTTP front door
+runs the original in a process group of its own and stops it when it ends; SIGKILL gives it no
+chance to, so every full `cargo test` left three `node server.js` listening. A test that starts a
+front door itself stops it with SIGTERM, keeps SIGKILL for one that does not end, and checks with
+`ps` that nothing still runs out of its folder.
+
 ## Verdicts that could be weakened
 
 **A port that answered with the original passed `lift` and `package`.** `lift` checked that the glue
