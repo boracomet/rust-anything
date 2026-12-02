@@ -8,7 +8,7 @@
   PHP and Swift, in the `shadow` refusal, and in what `bridge` prints for C. Before, the advice
   was to load the wrapper (or link the library) in place of the original, which also removed the
   kept functions from the app: PHP failed with `Call to undefined function`, Swift did not compile
-  and C did not link (#1198 by @boracomet).
+  and C did not link (#1198, #1240 by @boracomet).
 - `app record --normalize name=regex` refuses, before it runs the app, a pattern that matches the
   empty string (`id=`, as from an unset `$PATTERN`, or `id=\d*`), an empty name (`=abc`) and the
   name of a built-in normalizer (`timestamps=x`). Before, the pattern was saved as given and
