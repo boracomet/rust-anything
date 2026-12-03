@@ -11,7 +11,7 @@ categories = ["command-line-utilities", "development-tools", "wasm"]
 repository = "https://github.com/erkamyaman/rust-anything"
 homepage = "https://rustanything.ai"
 documentation = "https://rustanything.ai/docs/introduction/what-is-rust-anything"
-exclude = ["demo/", "npm/", "docs/", ".github/", "scripts/", "server.json", "tests/fixtures/**/node_modules"]
+exclude = ["demo/", "npm/", "docs/", "book/", ".github/", "scripts/", "server.json", "tests/fixtures/**/node_modules"]
 
 [dependencies]
 anyhow = "1"
@@ -47,7 +47,7 @@ tree-sitter-ruby = "0.23.1"
 tree-sitter-swift = "0.7.4"
 
 [target.'cfg(unix)'.dependencies]
-rustix = { version = "1.1.6", default-features = false, features = ["std", "event", "fs"] }
+rustix = { version = "1.1.6", default-features = false, features = ["std", "event", "fs", "net"] }
 
 [lints.rust]
 unsafe_code = "forbid"
