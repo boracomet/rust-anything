@@ -341,11 +341,16 @@ impl Drop for HttpDoor {
 /// original that its front door left behind is one of them.
 #[cfg(unix)]
 fn left_running(root: &Path) -> Vec<String> {
-    let folder = root.file_name().unwrap().to_string_lossy().into_owned();
+    let folder = format!("{}/", root.file_name().unwrap().to_string_lossy());
     let ps = Command::new("ps")
         .args(["-axo", "pid=,command="])
         .output()
         .unwrap();
+    assert!(
+        ps.status.success(),
+        "ps failed: {}",
+        String::from_utf8_lossy(&ps.stderr)
+    );
     String::from_utf8_lossy(&ps.stdout)
         .lines()
         .filter(|line| line.contains(&folder))
