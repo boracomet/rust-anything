@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- `analyze` maps `laravel/framework` to Laravel Rust (`laravel-rust`, beta), with fit `partial`.
+  Units that import `Illuminate\...` are no longer Blocked with "`laravel/framework` has no Rust
+  equivalent". `analyze --whole-app` on an app whose `composer.json` requires `laravel/framework`
+  asks whether to port to Laravel Rust or to a plain axum app, and recommends Laravel Rust, pinned
+  to an exact 0.x version, with every route recorded first. Slim, Symfony, Laminas, CakePHP and Yii
+  still map to axum with fit `none` (#1486).
 - PHP: `sys_get_temp_dir()`, `getmypid()`, `getmyuid()`, `get_current_user()` and `php_uname()`
   count as reading the environment, as `getcwd()` and `gethostname()` do, so `bridge` keeps a
   function that calls one in PHP and `analyze` lists it under "State outside the arguments" (#1448).
